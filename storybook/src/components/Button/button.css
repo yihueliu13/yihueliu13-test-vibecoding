@@ -1,0 +1,19 @@
+/**
+ * Button 元件全域樣式（focus-visible state — design-system-governance #8）
+ *
+ * inline style 無法表達 :focus-visible 偽類，所以這裡用 className 補。
+ */
+
+.ds-button {
+  outline: none;
+}
+
+.ds-button:focus-visible {
+  outline: var(--ds-sys-focus-ring-width) solid var(--ds-sys-color-focus-ring);
+  outline-offset: var(--ds-sys-focus-ring-offset);
+}
+
+.ds-button:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}

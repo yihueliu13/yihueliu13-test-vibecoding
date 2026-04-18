@@ -1,0 +1,56 @@
+/**
+ * Page composition styles（依 design-system-governance §Page Composition Rules）
+ * - Grid container（responsive 960/600 step-down）
+ * - Section-based 排列
+ * - Entrance stagger animation（70ms step）
+ * - Ambient float on avatar
+ */
+
+.shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--ds-sys-color-surface-subtle);
+  padding: var(--ds-sys-space-xl);
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ds-sys-space-xl);
+  width: 100%;
+  max-width: var(--ds-sys-container-narrow);
+  justify-items: center;
+}
+
+.section {
+  opacity: 0;
+  animation: ds-enter var(--ds-sys-motion-duration-medium)
+    var(--ds-sys-motion-easing-standard) forwards;
+}
+.section:nth-child(1) { animation-delay: calc(var(--ds-sys-motion-stagger-step) * 0); }
+.section:nth-child(2) { animation-delay: calc(var(--ds-sys-motion-stagger-step) * 1); }
+.section:nth-child(3) { animation-delay: calc(var(--ds-sys-motion-stagger-step) * 2); }
+.section:nth-child(4) { animation-delay: calc(var(--ds-sys-motion-stagger-step) * 3); }
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-sys-space-md);
+  width: 100%;
+  align-items: center;
+}
+
+.profileWrap :global(img),
+.profileWrap :global([role="img"]) {
+  animation: ds-float 4s var(--ds-sys-motion-easing-standard) infinite;
+  animation-delay: 0s;
+}
+
+@media (max-width: 960px) {
+  .shell { padding: var(--ds-sys-space-lg); }
+}
+@media (max-width: 600px) {
+  .shell { padding: var(--ds-sys-space-md); }
+  .container { gap: var(--ds-sys-space-lg); }
+}

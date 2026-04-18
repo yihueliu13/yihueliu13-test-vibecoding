@@ -1,0 +1,262 @@
+/**
+ * Design Tokens — 三層結構（依 design-system-governance skill 完整合規版）
+ *
+ *   ref  = 原始值（純數字、純色，不談用途、不談 component）
+ *   sys  = 共用語意（role-based，跨元件共用，禁止 component name）
+ *   comp = 元件綁定（component-specific 才允許 component name）
+ *
+ * 繼承規則：comp → sys → ref（comp 不可直接 reference ref）
+ *
+ * Skill 對齊：
+ *   §Token Layer Rules：sys 層用 role 命名（fg / bg / surface / action / focus）
+ *   §Design Principle #7：每個 background 都有對應 on-* foreground token
+ *   §Design Principle #8：focus / disabled state 有專屬 token
+ *   §Design Principle #10：layered surface elevation system
+ *   §Animation Governance：duration / easing / stagger / phase tokens
+ */
+
+:root {
+  /* ============================================
+   * REF — 原始值（純值，不談用途）
+   * ============================================ */
+
+  /* sizes (px) */
+  --ds-ref-size-2: 2px;
+  --ds-ref-size-4: 4px;
+  --ds-ref-size-8: 8px;
+  --ds-ref-size-16: 16px;
+  --ds-ref-size-20: 20px;
+  --ds-ref-size-24: 24px;
+  --ds-ref-size-32: 32px;
+  --ds-ref-size-40: 40px;
+  --ds-ref-size-48: 48px;
+  --ds-ref-size-64: 64px;
+  --ds-ref-size-120: 120px;
+
+  /* neutral palette */
+  --ds-ref-color-white: #ffffff;
+  --ds-ref-color-black: #000000;
+  --ds-ref-color-gray-100: #f5f5f5;
+  --ds-ref-color-gray-300: #d4d4d4;
+  --ds-ref-color-gray-500: #737373;
+  --ds-ref-color-gray-700: #404040;
+  --ds-ref-color-gray-900: #171717;
+
+  /* semantic palette */
+  --ds-ref-color-red-500: #ef4444;
+  --ds-ref-color-pink-500: #ff2a6a;
+
+  /* brand palette (social platforms) */
+  --ds-ref-color-facebook: #1877f2;
+  --ds-ref-color-x-twitter: #000000;
+  --ds-ref-color-instagram: #e4405f;
+  --ds-ref-color-linkedin: #0a66c2;
+  --ds-ref-color-google: #4285f4;
+  --ds-ref-color-youtube: #ff0000;
+  --ds-ref-color-apple: #000000;
+  --ds-ref-color-pinterest: #bd081c;
+  --ds-ref-color-medium: #000000;
+  --ds-ref-color-github: #181717;
+  --ds-ref-color-threads: #000000;
+  --ds-ref-color-whatsapp: #25d366;
+  --ds-ref-color-figma: #f24e1e;
+  --ds-ref-color-dribbble: #ea4c89;
+  --ds-ref-color-discord: #5865f2;
+  --ds-ref-color-tiktok: #000000;
+  --ds-ref-color-tumblr: #36465d;
+  --ds-ref-color-telegram: #26a5e4;
+  --ds-ref-color-bluesky: #0085ff;
+  --ds-ref-color-spotify: #1db954;
+  --ds-ref-color-twitch: #9146ff;
+  --ds-ref-color-messenger: #0084ff;
+
+  /* ============================================
+   * SYS — 共用語意（role-based，無 component name）
+   * ============================================ */
+
+  /* sizes (通用尺寸 scale，跨任意元件) */
+  --ds-sys-size-xs: var(--ds-ref-size-16);
+  --ds-sys-size-sm: var(--ds-ref-size-24);
+  --ds-sys-size-md: var(--ds-ref-size-32);
+  --ds-sys-size-lg: var(--ds-ref-size-48);
+  --ds-sys-size-xl: var(--ds-ref-size-64);
+  --ds-sys-size-2xl: var(--ds-ref-size-120);
+
+  /* spacing (inline / stack 通用 gap) */
+  --ds-sys-space-xs: var(--ds-ref-size-4);
+  --ds-sys-space-sm: var(--ds-ref-size-8);
+  --ds-sys-space-md: var(--ds-ref-size-16);
+  --ds-sys-space-lg: var(--ds-ref-size-24);
+  --ds-sys-space-xl: var(--ds-ref-size-32);
+
+  /* foreground colors (role-based，任意元件可用) */
+  --ds-sys-color-fg-default: var(--ds-ref-color-gray-900);
+  --ds-sys-color-fg-subtle: var(--ds-ref-color-gray-500);
+  --ds-sys-color-fg-accent: var(--ds-ref-color-red-500);
+  --ds-sys-color-fg-inverse: var(--ds-ref-color-white);
+  --ds-sys-color-fg-disabled: var(--ds-ref-color-gray-300);
+
+  /* surfaces + on-* foreground 配對（principle #7） */
+  --ds-sys-color-surface-default: var(--ds-ref-color-white);
+  --ds-sys-color-on-surface-default: var(--ds-ref-color-gray-900);
+  --ds-sys-color-surface-subtle: var(--ds-ref-color-gray-100);
+  --ds-sys-color-on-surface-subtle: var(--ds-ref-color-gray-900);
+  --ds-sys-color-surface-inverse: var(--ds-ref-color-gray-900);
+  --ds-sys-color-on-surface-inverse: var(--ds-ref-color-white);
+  --ds-sys-color-surface-disabled: var(--ds-ref-color-gray-100);
+  --ds-sys-color-on-surface-disabled: var(--ds-ref-color-gray-300);
+
+  /* action color roles + on-* 配對 */
+  --ds-sys-color-action-primary: var(--ds-ref-color-black);
+  --ds-sys-color-on-action-primary: var(--ds-ref-color-white);
+  --ds-sys-color-action-secondary: var(--ds-ref-color-white);
+  --ds-sys-color-on-action-secondary: var(--ds-ref-color-black);
+  --ds-sys-color-action-secondary-border: var(--ds-ref-color-gray-300);
+  --ds-sys-color-action-tertiary-bg: transparent;
+  --ds-sys-color-on-action-tertiary: var(--ds-ref-color-black);
+
+  /* feedback / status colors (favorite / like 等) */
+  --ds-sys-color-feedback-default: var(--ds-ref-color-gray-900);
+  --ds-sys-color-feedback-active: var(--ds-ref-color-pink-500);
+
+  /* border / divider */
+  --ds-sys-color-border-default: var(--ds-ref-color-gray-300);
+
+  /* focus ring (principle #8 — 鍵盤可見焦點) */
+  --ds-sys-color-focus-ring: var(--ds-ref-color-red-500);
+  --ds-sys-focus-ring-width: var(--ds-ref-size-2);
+  --ds-sys-focus-ring-offset: var(--ds-ref-size-2);
+
+  /* motion */
+  --ds-sys-motion-duration-fast: 150ms;
+  --ds-sys-motion-duration-medium: 300ms;
+  --ds-sys-motion-duration-pop: 600ms;
+  --ds-sys-motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ds-sys-motion-easing-bounce: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  --ds-sys-motion-stagger-step: 70ms;        /* entrance stagger 60-80ms */
+
+  /* radii */
+  --ds-sys-radius-sm: 6px;
+  --ds-sys-radius-md: 8px;
+  --ds-sys-radius-lg: 16px;
+  --ds-sys-radius-pill: 9999px;
+
+  /* layout containers + breakpoints (principle: 960/600 step-down) */
+  --ds-sys-container-narrow: 560px;
+  --ds-sys-container-normal: 960px;
+  --ds-sys-breakpoint-md: 960px;
+  --ds-sys-breakpoint-sm: 600px;
+
+  /* elevation / surface depth (principle #10) */
+  --ds-sys-elevation-0: none;
+  --ds-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --ds-sys-elevation-2: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --ds-sys-elevation-3: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --ds-sys-elevation-hover: 0 6px 16px rgba(0, 0, 0, 0.12);
+
+  /* ============================================
+   * COMP — 元件層（comp → sys 嚴格繼承）
+   * ============================================ */
+
+  /* Icon */
+  --ds-comp-icon-size-sm: var(--ds-sys-size-xs);
+  --ds-comp-icon-size-md: var(--ds-sys-size-sm);
+  --ds-comp-icon-size-lg: var(--ds-sys-size-md);
+  --ds-comp-icon-size-xl: var(--ds-sys-size-lg);
+  --ds-comp-icon-color-default: var(--ds-sys-color-fg-default);
+  --ds-comp-icon-color-subtle: var(--ds-sys-color-fg-subtle);
+  --ds-comp-icon-color-active: var(--ds-sys-color-fg-accent);
+  --ds-comp-icon-color-inverse: var(--ds-sys-color-fg-inverse);
+  --ds-comp-icon-color-disabled: var(--ds-sys-color-fg-disabled);
+  --ds-comp-icon-transition:
+    color var(--ds-sys-motion-duration-fast) var(--ds-sys-motion-easing-standard);
+
+  /* Avatar */
+  --ds-comp-avatar-size-sm: 32px;
+  --ds-comp-avatar-size-md: var(--ds-sys-size-lg);
+  --ds-comp-avatar-size-lg: var(--ds-sys-size-xl);
+  --ds-comp-avatar-size-xl: var(--ds-sys-size-2xl);
+  --ds-comp-avatar-radius: var(--ds-sys-radius-pill);
+  --ds-comp-avatar-bg-fallback: var(--ds-sys-color-surface-subtle);
+  --ds-comp-avatar-color-fallback: var(--ds-sys-color-fg-subtle);
+
+  /* Profile */
+  --ds-comp-profile-gap-avatar: var(--ds-sys-space-lg);
+  --ds-comp-profile-gap-info: var(--ds-sys-space-sm);
+  --ds-comp-profile-name-size: var(--ds-ref-size-32);
+  --ds-comp-profile-name-color: var(--ds-sys-color-on-surface-default);
+  --ds-comp-profile-info-size: 18px;
+  --ds-comp-profile-info-color: var(--ds-sys-color-fg-subtle);
+
+  /* Button (Figma 原大版) */
+  --ds-comp-button-padding-y: var(--ds-ref-size-20);
+  --ds-comp-button-padding-x: var(--ds-ref-size-40);
+  --ds-comp-button-gap: 10px;
+  --ds-comp-button-font-size: var(--ds-ref-size-24);
+  --ds-comp-button-font-weight: 700;
+  --ds-comp-button-radius: var(--ds-sys-radius-md);
+  --ds-comp-button-width: 400px;
+
+  /* Button (compact 小版) */
+  --ds-comp-button-compact-padding-y: var(--ds-ref-size-8);
+  --ds-comp-button-compact-padding-x: var(--ds-ref-size-16);
+  --ds-comp-button-compact-font-size: var(--ds-ref-size-16);
+  --ds-comp-button-compact-radius: var(--ds-sys-radius-sm);
+
+  /* Button color (comp → sys，無直接 ref bypass) */
+  --ds-comp-button-default-bg: var(--ds-sys-color-action-primary);
+  --ds-comp-button-default-label: var(--ds-sys-color-on-action-primary);
+  --ds-comp-button-light-bg: var(--ds-sys-color-action-secondary);
+  --ds-comp-button-light-label: var(--ds-sys-color-on-action-secondary);
+  --ds-comp-button-light-border: var(--ds-sys-color-action-secondary-border);
+  --ds-comp-button-text-label: var(--ds-sys-color-on-action-tertiary);
+  --ds-comp-button-like-label: var(--ds-sys-color-feedback-default);
+  --ds-comp-button-like-active-label: var(--ds-sys-color-feedback-active);
+
+  /* Button disabled */
+  --ds-comp-button-disabled-bg: var(--ds-sys-color-surface-disabled);
+  --ds-comp-button-disabled-label: var(--ds-sys-color-on-surface-disabled);
+
+  --ds-comp-button-transition:
+    background-color var(--ds-sys-motion-duration-fast) var(--ds-sys-motion-easing-standard),
+    color var(--ds-sys-motion-duration-fast) var(--ds-sys-motion-easing-standard);
+}
+
+/* ============================================
+ * Animation Keyframes (project prefix: ds-)
+ * ============================================ */
+
+/* IG 風格愛心點擊（多段 bounce） */
+@keyframes ds-heart-pop {
+  0%   { transform: scale(1); }
+  15%  { transform: scale(1.4); }
+  30%  { transform: scale(0.9); }
+  45%  { transform: scale(1.15); }
+  60%  { transform: scale(0.95); }
+  80%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* 進場動畫（fade + slide up，配 stagger token 使用） */
+@keyframes ds-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ambient float（給裝飾性元素，配 phase offset 使用） */
+@keyframes ds-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+/* Ambient pulse */
+@keyframes ds-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
