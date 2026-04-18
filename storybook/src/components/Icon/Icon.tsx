@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import '../../styles/tokens.css';
 import { icons as svgMap } from './icons-data.js';
 
@@ -10,14 +11,33 @@ import { icons as svgMap } from './icons-data.js';
  *   - 原色社群 icon（-original）保留品牌色
  */
 
-const sizeToken = {
+export type IconSize = 'sm' | 'md' | 'lg' | 'xl';
+
+export type IconColor =
+  | 'default'
+  | 'subtle'
+  | 'active'
+  | 'inverse'
+  | 'disabled'
+  | 'inherit';
+
+export type IconProps = {
+  name: string;
+  size?: IconSize;
+  color?: IconColor;
+  ariaLabel?: string;
+  className?: string;
+  style?: CSSProperties;
+};
+
+const sizeToken: Record<IconSize, string> = {
   sm: 'var(--ds-comp-icon-size-sm)',
   md: 'var(--ds-comp-icon-size-md)',
   lg: 'var(--ds-comp-icon-size-lg)',
   xl: 'var(--ds-comp-icon-size-xl)',
 };
 
-const colorToken = {
+const colorToken: Record<IconColor, string> = {
   default: 'var(--ds-comp-icon-color-default)',
   subtle: 'var(--ds-comp-icon-color-subtle)',
   active: 'var(--ds-comp-icon-color-active)',
@@ -26,7 +46,7 @@ const colorToken = {
   inherit: 'currentColor',
 };
 
-function prepareSvg(name, raw) {
+function prepareSvg(name: string, raw: string): string {
   const isUiIcon = !name.includes('-original') && !name.includes('-negative');
   const isNegative = name.endsWith('-negative');
   if (isUiIcon) {
@@ -45,8 +65,8 @@ export function Icon({
   ariaLabel,
   className,
   style,
-}) {
-  const raw = svgMap[name];
+}: IconProps) {
+  const raw = (svgMap as Record<string, string>)[name];
   if (!raw) {
     return (
       <span
@@ -87,4 +107,4 @@ export function Icon({
   );
 }
 
-export const iconNames = Object.keys(svgMap).sort();
+export const iconNames: string[] = Object.keys(svgMap as Record<string, string>).sort();

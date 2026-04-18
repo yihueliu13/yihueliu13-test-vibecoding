@@ -1,16 +1,27 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import '../../styles/tokens.css';
 
-const sizeToken = {
+export type AvatarSize = 'sm' | 'md' | 'lg' | 'xl';
+
+export type AvatarProps = {
+  src?: string;
+  alt?: string;
+  name?: string;
+  size?: AvatarSize;
+  className?: string;
+  style?: CSSProperties;
+};
+
+const sizeToken: Record<AvatarSize, string> = {
   sm: 'var(--ds-comp-avatar-size-sm)',
   md: 'var(--ds-comp-avatar-size-md)',
   lg: 'var(--ds-comp-avatar-size-lg)',
   xl: 'var(--ds-comp-avatar-size-xl)',
 };
 
-function getInitials(name) {
+function getInitials(name?: string): string {
   if (!name) return '?';
   const parts = name.trim().split(/\s+/);
   const first = parts[0]?.[0] ?? '';
@@ -25,11 +36,11 @@ export function Avatar({
   size = 'xl',
   className,
   style,
-}) {
+}: AvatarProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const dim = sizeToken[size];
   const shouldShowImg = src && !imgFailed;
-  const commonStyle = {
+  const commonStyle: CSSProperties = {
     width: dim,
     height: dim,
     borderRadius: 'var(--ds-comp-avatar-radius)',

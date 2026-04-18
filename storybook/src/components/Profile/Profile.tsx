@@ -1,5 +1,6 @@
+import type { CSSProperties } from 'react';
 import '../../styles/tokens.css';
-import { Avatar } from '../Avatar/Avatar.jsx';
+import { Avatar, type AvatarSize } from '../Avatar/Avatar';
 
 /**
  * Profile 元件（依 Figma 1:308）
@@ -8,6 +9,15 @@ import { Avatar } from '../Avatar/Avatar.jsx';
  * Composition：reuse 既有 Avatar（符合 skill composition 原則）
  */
 
+export type ProfileProps = {
+  src?: string;
+  name?: string;
+  info?: string;
+  avatarSize?: AvatarSize;
+  className?: string;
+  style?: CSSProperties;
+};
+
 export function Profile({
   src,
   name = 'User name',
@@ -15,7 +25,7 @@ export function Profile({
   avatarSize = 'xl',
   className,
   style,
-}) {
+}: ProfileProps) {
   return (
     <div
       className={className}

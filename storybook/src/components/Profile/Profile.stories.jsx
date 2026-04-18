@@ -1,4 +1,4 @@
-import { Profile } from './Profile.jsx';
+import { Profile } from './Profile.tsx';
 import samplePng from '../Avatar/sample-avatar.png';
 
 export default {

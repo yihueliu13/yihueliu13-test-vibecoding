@@ -1,4 +1,4 @@
-import { Icon } from './Icon.jsx';
+import { Icon } from './Icon.tsx';
 
 const PLATFORMS = [
   'facebook', 'x-twitter', 'instagram', 'linkedin', 'google',

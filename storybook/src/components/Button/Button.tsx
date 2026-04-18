@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import '../../styles/tokens.css';
 import './button.css';
-import { Icon } from '../Icon/Icon.jsx';
+import { Icon } from '../Icon/Icon';
 
 /**
  * Button 元件（依 Figma 1:314 + design-system-governance skill 完整合規）
@@ -14,10 +14,38 @@ import { Icon } from '../Icon/Icon.jsx';
  * 相容舊：primary → default、secondary → light
  */
 
-const variantAlias = { primary: 'default', secondary: 'light' };
+export type ButtonVariant = 'default' | 'light' | 'text' | 'like' | 'primary' | 'secondary';
+type ResolvedVariant = 'default' | 'light' | 'text' | 'like';
 
-function resolveStyle({ variant, active, compact, disabled }) {
-  const base = {
+export type ButtonProps = {
+  children?: ReactNode;
+  label?: ReactNode;
+  variant?: ButtonVariant;
+  active?: boolean;
+  compact?: boolean;
+  disabled?: boolean;
+  iconName?: string;
+  showIcon?: boolean;
+  onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
+  type?: 'button' | 'submit' | 'reset';
+  className?: string;
+  style?: CSSProperties;
+};
+
+const variantAlias: Partial<Record<ButtonVariant, ResolvedVariant>> = {
+  primary: 'default',
+  secondary: 'light',
+};
+
+type ResolveStyleArgs = {
+  variant: ResolvedVariant;
+  active: boolean;
+  compact: boolean;
+  disabled: boolean;
+};
+
+function resolveStyle({ variant, active, compact, disabled }: ResolveStyleArgs): CSSProperties {
+  const base: CSSProperties = {
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -25,7 +53,7 @@ function resolveStyle({ variant, active, compact, disabled }) {
     fontSize: compact
       ? 'var(--ds-comp-button-compact-font-size)'
       : 'var(--ds-comp-button-font-size)',
-    fontWeight: 'var(--ds-comp-button-font-weight)',
+    fontWeight: 'var(--ds-comp-button-font-weight)' as CSSProperties['fontWeight'],
     border: 'none',
     cursor: disabled ? 'not-allowed' : 'pointer',
     fontFamily: 'Inter, system-ui, sans-serif',
@@ -110,9 +138,8 @@ export function Button({
   type = 'button',
   className,
   style,
-  ...rest
-}) {
-  const resolved = variantAlias[variant] ?? variant;
+}: ButtonProps) {
+  const resolved: ResolvedVariant = variantAlias[variant] ?? (variant as ResolvedVariant);
   const content = label ?? children;
 
   let defaultIcon = iconName;
@@ -124,7 +151,7 @@ export function Button({
   const [hover, setHover] = useState(false);
   const [pulse, setPulse] = useState(false);
 
-  const handleClick = (e) => {
+  const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
     if (disabled) return;
     if (resolved === 'like') {
       setPulse(true);
@@ -134,7 +161,7 @@ export function Button({
   };
 
   const isFilled = resolved === 'default' || resolved === 'light';
-  const hoverStyle =
+  const hoverStyle: CSSProperties =
     hover && isFilled && !disabled
       ? {
           transform: 'translateY(calc(-1 * var(--ds-ref-size-2)))',
@@ -163,7 +190,6 @@ export function Button({
         ...hoverStyle,
         ...style,
       }}
-      {...rest}
     >
       {defaultIcon && showIcon && (
         <span
