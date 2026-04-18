@@ -9,40 +9,58 @@ import styles from "./page.module.scss";
 const PAGE_SLUG = "home";
 const LIKED_STORAGE_KEY = `liked:${PAGE_SLUG}`;
 
+const readPersistedLiked = () =>
+  typeof window !== "undefined" &&
+  localStorage.getItem(LIKED_STORAGE_KEY) === "1";
+
+const writePersistedLiked = (liked: boolean) => {
+  if (typeof window === "undefined") return;
+  if (liked) {
+    localStorage.setItem(LIKED_STORAGE_KEY, "1");
+  } else {
+    localStorage.removeItem(LIKED_STORAGE_KEY);
+  }
+};
+
 export default function Home() {
   const [likeCount, setLikeCount] = useState(0);
   const [isLiked, setIsLiked] = useState(false);
   const [isPending, setIsPending] = useState(false);
 
+  const persistLiked = (liked: boolean) => {
+    setIsLiked(liked);
+    writePersistedLiked(liked);
+  };
+
   useEffect(() => {
+    let cancelled = false;
     const init = async () => {
       const { count, error } = await supabase
         .from("page_likes")
         .select("*", { count: "exact", head: true })
         .eq("page_slug", PAGE_SLUG);
 
+      if (cancelled) return;
+
       if (error) {
         console.error("讀取按讚數失敗", error);
       } else {
         setLikeCount(count ?? 0);
       }
-
-      if (typeof window !== "undefined") {
-        setIsLiked(localStorage.getItem(LIKED_STORAGE_KEY) === "1");
-      }
+      setIsLiked(readPersistedLiked());
     };
     init();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleLike = async () => {
     if (isLiked || isPending) return;
 
     setIsPending(true);
-    setIsLiked(true);
+    persistLiked(true);
     setLikeCount((prev) => prev + 1);
-    if (typeof window !== "undefined") {
-      localStorage.setItem(LIKED_STORAGE_KEY, "1");
-    }
 
     const { error } = await supabase
       .from("page_likes")
@@ -50,11 +68,8 @@ export default function Home() {
 
     if (error) {
       console.error("按讚失敗", error);
-      setIsLiked(false);
+      persistLiked(false);
       setLikeCount((prev) => prev - 1);
-      if (typeof window !== "undefined") {
-        localStorage.removeItem(LIKED_STORAGE_KEY);
-      }
     }
     setIsPending(false);
   };
